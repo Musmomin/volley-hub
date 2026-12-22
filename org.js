@@ -317,7 +317,7 @@
   }
   function podium(t, top, thirds) {
     const third = thirds ? thirds.join(", ") : top[2];
-    return `<div class="champ"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="#ffd34d"/><path d="M18 12H8c0 9 4 14 11 15M46 12h10c0 9-4 14-11 15" fill="none" stroke="#ffd34d" stroke-width="4"/><rect x="28" y="38" width="8" height="10" fill="#e0a92e"/><rect x="20" y="48" width="24" height="8" rx="2" fill="#ffd34d"/></svg>
+    return `<div class="champ"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22z" fill="#ff7900"/><path d="M18 12H8c0 9 4 14 11 15M46 12h10c0 9-4 14-11 15" fill="none" stroke="#ff7900" stroke-width="4"/><rect x="28" y="38" width="8" height="10" fill="#d96f00"/><rect x="20" y="48" width="24" height="8" rx="2" fill="#ff7900"/></svg>
       <div><span class="small">${esc(st.name || t.title)} · ${t.champ}</span><b>${esc(top[0])}</b>
       <span class="small">${t.second}: ${esc(top[1])}${third ? ` · ${t.third}: ${esc(third)}` : ""}</span></div></div>`;
   }

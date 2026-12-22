@@ -618,7 +618,7 @@
   const news = [
     {
       d: "2026-12-19",
-      c: "#0b3a8a",
+      c: "#7b2cff",
       uz: [
         "Lochinlar ketma-ket 5-g'alabani qo'lga kiritdi",
         "Toshkent jamoasi Navoiyda 3:1 hisobida g'alaba qozonib, jadval peshqadamligini mustahkamladi.",
@@ -630,7 +630,7 @@
     },
     {
       d: "2026-12-16",
-      c: "#0a2a66",
+      c: "#ff7900",
       uz: [
         "Bolalar guruhiga qabul ochildi",
         "10–14 yoshli bolalar uchun yangi guruh yanvardan haftada 3 marta shug'ullanadi.",
@@ -642,7 +642,7 @@
     },
     {
       d: "2026-12-12",
-      c: "#12306e",
+      c: "#15121f",
       uz: [
         "Yopiq plyaj voleyboli turniri",
         "Qishki plyaj turniri 28-dekabr kuni yopiq maydonda bo'lib o'tadi. Juftliklar ro'yxati ochiq.",
@@ -785,21 +785,21 @@
 
   // Jamoa ranglari (forma va portret foni uchun)
   const TEAM_COLOR = {
-    "Toshkent Lochinlari": "#2fa8ff",
-    "Navoiy Metall": "#8b93ff",
-    "Samarqand Yulduzi": "#5ce1ff",
-    "Farg'ona Bars": "#ffb547",
-    "Andijon Shamol": "#ff7a59",
-    "Buxoro To'lqin": "#ff3d8b",
+    "Toshkent Lochinlari": "#9a63f0",
+    "Navoiy Metall": "#c9b8e8",
+    "Samarqand Yulduzi": "#ffb65c",
+    "Farg'ona Bars": "#ff7900",
+    "Andijon Shamol": "#e06a1b",
+    "Buxoro To'lqin": "#c07be8",
   };
   // O'yinchi portreti: x.photo bo'lsa — haqiqiy rasm, bo'lmasa formadagi chizma portret
   let pid = 0;
   function portrait(x) {
     if (x.photo) return `<img class="ph" src="${esc(x.photo)}" alt="">`;
-    const c = TEAM_COLOR[x.t] || "#2fa8ff",
+    const c = TEAM_COLOR[x.t] || "#9a63f0",
       id = "pg" + pid++;
     return `<svg class="ph" viewBox="0 0 120 140" aria-hidden="true">
-      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".45"/><stop offset="1" stop-color="#07112a"/></linearGradient></defs>
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6fc"/><stop offset="1" stop-color="#c7aef0"/></linearGradient></defs>
       <rect width="120" height="140" rx="16" fill="url(#${id})"/>
       <path d="M0 40h120M0 80h120M40 0v140M80 0v140" stroke="#ffffff" stroke-opacity=".06"/>
       <rect x="51" y="58" width="18" height="16" rx="5" fill="#c8a07e"/>
@@ -808,8 +808,8 @@
       <ellipse cx="52" cy="52" rx="5" ry="3" fill="#000" opacity=".06"/>
       <path d="M14 140c2-38 18-60 46-60s44 22 46 60z" fill="${c}"/>
       <path d="M14 140c2-38 18-60 46-60v60z" fill="#000" opacity=".12"/>
-      <path d="M48 80l12 14 12-14" fill="none" stroke="#07112a" stroke-width="4"/>
-      <text x="60" y="128" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="26" font-weight="600" fill="#07112a">${x.no}</text>
+      <path d="M48 80l12 14 12-14" fill="none" stroke="#15121f" stroke-width="4"/>
+      <text x="60" y="128" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="26" font-weight="600" fill="#15121f">${x.no}</text>
     </svg>`;
   }
 
@@ -944,7 +944,7 @@
     };
   };
   const ball = (c) =>
-    `<svg viewBox="0 0 400 180" aria-hidden="true"><rect width="400" height="180" fill="${c}"/><g stroke="#2fa8ff" stroke-opacity=".2"><path d="M0 45H400M0 90H400M0 135H400M80 0V180M160 0V180M240 0V180M320 0V180"/></g><circle cx="300" cy="90" r="84" fill="#2fa8ff" opacity=".18"/><circle cx="300" cy="90" r="60" fill="#eaf4ff"/><path d="M300 30c40 14 58 50 48 94-18-18-38-50-48-94z" fill="#2fa8ff"/><path d="M244 72c30 10 50 38 52 78-28-6-48-28-56-60z" fill="#0b3a8a"/><circle cx="300" cy="90" r="60" fill="none" stroke="#5ce1ff" stroke-width="2.5"/></svg>`;
+    `<svg viewBox="0 0 400 180" aria-hidden="true"><rect width="400" height="180" fill="${c}"/><g stroke="#ffffff" stroke-opacity=".2"><path d="M0 45H400M0 90H400M0 135H400M80 0V180M160 0V180M240 0V180M320 0V180"/></g><circle cx="300" cy="90" r="84" fill="#ffffff" opacity=".18"/><circle cx="300" cy="90" r="60" fill="#ffffff"/><path d="M300 30c40 14 58 50 48 94-18-18-38-50-48-94z" fill="#ff7900"/><path d="M244 72c30 10 50 38 52 78-28-6-48-28-56-60z" fill="#7b2cff"/><circle cx="300" cy="90" r="60" fill="none" stroke="#15121f" stroke-width="2.5"/></svg>`;
 
   function render() {
     const t = T[lang];
@@ -1184,7 +1184,7 @@
       .map((w) => w[0])
       .join("")
       .slice(0, 2);
-    return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#0d1a38" stroke="#2fa8ff" stroke-width="2"/><path d="M32 10l18 6v14c0 11-7 19-18 23z" fill="#2fa8ff" opacity=".18"/><text x="32" y="38" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="600" fill="#5ce1ff">${esc(ini)}</text></svg>`;
+    return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 8v18c0 15-10 25-24 30C18 55 8 45 8 30V12z" fill="#7b2cff" stroke="#5a14d1" stroke-width="2"/><path d="M32 10l18 6v14c0 11-7 19-18 23z" fill="#ffffff" opacity=".12"/><text x="32" y="38" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="15" font-weight="600" fill="#ffffff">${esc(ini)}</text></svg>`;
   };
   function renderTeams(t) {
     $("tlist").innerHTML = TEAMS.map((x, i) => {

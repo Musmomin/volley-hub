@@ -1,15 +1,48 @@
+/* Ranglar: binafsha, to'q sariq, qora, oq. Butun sayt shu o'zgaruvchilardan foydalanadi. */
 :root {
+  color-scheme: light;
+  --purple: #7b2cff;
+  --orange: #ff7900;
+  --black: #15121f;
+  --bg: #ffffff;
+  --ink: var(--black);
+  --mute: #5f5670;
+  --neon: var(--purple); /* asosiy urg'u */
+  --cyan: var(--purple); /* raqam va havolalar */
+  --on: #ffffff; /* asosiy urg'u ustidagi matn */
+  --acc: #c3261b; /* xato va ogohlantirish */
+  --card: #ffffff;
+  --card2: #f4eefd;
+  --field: #ffffff;
+  --line: #ddd3ec;
+  --glow: 0 0 0 1px var(--neon);
+}
+/* To'q fonli bloklar: ichidagi barcha elementlar shu ranglarni oladi */
+header,
+.hero,
+.join,
+#live,
+.champ,
+footer {
   color-scheme: dark;
-  --bg: #050915;
-  --ink: #e9f1ff;
-  --mute: #8fa3c9;
-  --neon: #2fa8ff;
-  --cyan: #5ce1ff;
-  --acc: #ff3d8b;
-  --card: #0a1328;
-  --card2: #0d1a38;
-  --line: #17284f;
-  --glow: 0 0 0 1px #2fa8ff55, 0 0 24px #2fa8ff40;
+  --ink: #ffffff;
+  --mute: #f1eaff;
+  --neon: var(--orange);
+  --cyan: var(--orange);
+  --on: var(--black);
+  --card: var(--black);
+  --card2: var(--black);
+  --line: #a673ff;
+  color: var(--ink);
+}
+header,
+#live,
+.champ,
+footer {
+  --card: #2a2238;
+  --card2: #2a2238;
+  --line: #463b59;
+  --mute: #c4bad4;
 }
 * {
   box-sizing: border-box;
@@ -28,9 +61,6 @@ body {
     system-ui,
     sans-serif;
   overflow-x: clip;
-  background-image: linear-gradient(#2fa8ff0d 1px, transparent 1px),
-    linear-gradient(90deg, #2fa8ff0d 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 h1,
 h2,
@@ -80,10 +110,10 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #050915cc;
+  background: var(--black);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #2fa8ff33;
+  border-bottom: 1px solid var(--line);
 }
 header .wrap {
   display: flex;
@@ -105,7 +135,6 @@ header .wrap {
 }
 .logo b {
   color: var(--neon);
-  text-shadow: 0 0 12px #2fa8ffaa;
   font-weight: 600;
 }
 nav {
@@ -123,8 +152,7 @@ nav a {
   color: var(--mute);
 }
 nav a:hover {
-  color: #fff;
-  text-shadow: 0 0 10px var(--neon);
+  color: var(--ink);
 }
 .lang {
   margin-left: auto;
@@ -151,8 +179,8 @@ nav + .sbtn {
 }
 .lang button[aria-pressed="true"] {
   background: var(--neon);
-  color: #031024;
-  box-shadow: 0 0 16px #2fa8ff99;
+  color: var(--on);
+  box-shadow: none;
 }
 .sbtn {
   display: flex;
@@ -169,7 +197,7 @@ nav + .sbtn {
 }
 .sbtn:hover {
   border-color: var(--neon);
-  color: #fff;
+  color: var(--ink);
 }
 .sbtn kbd {
   font:
@@ -270,7 +298,7 @@ nav + .sbtn {
 .hero {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(60% 70% at 75% 40%, #0b3a8a66, transparent 70%);
+  background: var(--purple);
 }
 .hero .wrap {
   display: grid;
@@ -309,22 +337,21 @@ nav + .sbtn {
 .btn.y,
 .btn.b {
   background: var(--neon);
-  color: #031024;
-  box-shadow: 0 0 22px #2fa8ff80;
+  color: var(--on);
+  box-shadow: none;
 }
 .btn.y:hover,
 .btn.b:hover {
-  box-shadow: 0 0 34px #2fa8ffcc;
+  box-shadow: none;
 }
 .btn.o {
   background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px #2fa8ff88;
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 .btn.o:hover {
   box-shadow:
-    inset 0 0 0 1px var(--neon),
-    0 0 20px #2fa8ff55;
+    inset 0 0 0 2px var(--neon);
 }
 .art svg {
   width: 100%;
@@ -365,7 +392,7 @@ nav + .sbtn {
 
 .stats {
   border-block: 1px solid var(--line);
-  background: #07102299;
+  background: var(--orange);
 }
 .stats .wrap {
   display: grid;
@@ -378,7 +405,6 @@ nav + .sbtn {
     600 clamp(30px, 4vw, 46px) Unbounded,
     sans-serif;
   color: var(--neon);
-  text-shadow: 0 0 18px #2fa8ff99;
 }
 .stats span {
   color: var(--mute);
@@ -407,10 +433,9 @@ nav + .sbtn {
 }
 .chip[aria-pressed="true"] {
   border-color: var(--neon);
-  color: #fff;
-  box-shadow:
-    0 0 16px #2fa8ff66,
-    inset 0 0 12px #2fa8ff33;
+  color: var(--ink);
+  background: var(--neon);
+  color: var(--on);
 }
 .games {
   display: grid;
@@ -430,8 +455,8 @@ nav + .sbtn {
     box-shadow 0.2s;
 }
 .game:hover {
-  border-color: #2fa8ff88;
-  box-shadow: 0 0 20px #2fa8ff33;
+  border-color: var(--neon);
+  box-shadow: none;
 }
 .game .d {
   font:
@@ -515,7 +540,7 @@ td:first-child {
   color: var(--mute);
 }
 tr.top td {
-  color: #fff;
+  color: var(--ink);
 }
 tr.top td:first-child {
   color: var(--neon);
@@ -528,7 +553,6 @@ td b {
 }
 tr.top b {
   color: var(--neon);
-  text-shadow: 0 0 10px #2fa8ff99;
 }
 .bars {
   display: grid;
@@ -550,16 +574,16 @@ tr.top b {
 .bar i s {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #1565d8, var(--neon));
+  background: var(--neon);
   border-radius: 4px;
-  box-shadow: 0 0 10px var(--neon);
+  box-shadow: none;
 }
 .bar:first-child i s {
-  background: linear-gradient(90deg, var(--neon), var(--cyan));
+  background: var(--neon);
 }
 
 .deep {
-  background: linear-gradient(180deg, transparent, #081633 40%, transparent);
+  background: var(--card2);
 }
 .news {
   display: grid;
@@ -573,8 +597,8 @@ tr.top b {
   overflow: hidden;
 }
 .news article:hover {
-  border-color: #2fa8ff88;
-  box-shadow: 0 0 22px #2fa8ff33;
+  border-color: var(--neon);
+  box-shadow: none;
 }
 .news svg {
   display: block;
@@ -641,7 +665,7 @@ tr.top b {
 }
 
 .join {
-  background: radial-gradient(50% 80% at 20% 50%, #0b3a8a55, transparent 70%);
+  background: var(--purple);
 }
 .join .wrap {
   display: grid;
@@ -653,10 +677,10 @@ form {
   display: grid;
   gap: 14px;
   background: var(--card);
-  border: 1px solid #2fa8ff55;
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 0 40px #2fa8ff22;
+  box-shadow: none;
 }
 label {
   display: grid;
@@ -670,13 +694,13 @@ select {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0 14px;
-  background: #060c1d;
+  background: var(--field);
   color: var(--ink);
 }
 input:focus,
 select:focus {
   border-color: var(--neon);
-  box-shadow: 0 0 14px #2fa8ff55;
+  box-shadow: none;
   outline: none;
 }
 .ok {
@@ -711,8 +735,8 @@ select:focus {
 }
 .seg button[aria-pressed="true"] {
   background: var(--neon);
-  color: #031024;
-  box-shadow: 0 0 16px #2fa8ff88;
+  color: var(--on);
+  box-shadow: none;
 }
 .rt {
   display: flex;
@@ -729,7 +753,7 @@ select:focus {
     grid-row: 2;
   }
 }
-.sc {
+.sc:not(header) {
   font:
     600 20px Unbounded,
     sans-serif;
@@ -738,10 +762,9 @@ select:focus {
 }
 .sc .w {
   color: var(--neon);
-  text-shadow: 0 0 10px #2fa8ff99;
 }
 .w-name {
-  color: #fff;
+  color: var(--ink);
 }
 .l-name {
   color: var(--mute);
@@ -757,7 +780,7 @@ select:focus {
   font-size: 13px;
   padding: 2px 8px;
   border-radius: 6px;
-  background: #0f1e42;
+  background: var(--card2);
   color: var(--mute);
 }
 .players {
@@ -781,8 +804,8 @@ select:focus {
   align-items: center;
 }
 .pl:hover {
-  border-color: #2fa8ff88;
-  box-shadow: 0 0 20px #2fa8ff33;
+  border-color: var(--neon);
+  box-shadow: none;
 }
 .pl:first-child {
   border-color: var(--neon);
@@ -846,7 +869,7 @@ select:focus {
   width: 100%;
 }
 .lr:hover {
-  border-color: #2fa8ff88;
+  border-color: var(--neon);
 }
 .lr .k {
   font:
@@ -867,8 +890,8 @@ select:focus {
 .lr i s {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #1565d8, var(--neon));
-  box-shadow: 0 0 10px var(--neon);
+  background: var(--neon);
+  box-shadow: none;
 }
 .lr .v {
   text-align: right;
@@ -931,7 +954,7 @@ select:focus {
 }
 .stt.live {
   color: var(--cyan);
-  border-color: #5ce1ff66;
+  border-color: var(--cyan);
 }
 .stt.live::before {
   content: "";
@@ -940,13 +963,13 @@ select:focus {
   height: 7px;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
+  box-shadow: none;
   margin-right: 6px;
   vertical-align: 1px;
 }
 .stt.po {
   color: var(--acc);
-  border-color: #ff3d8b66;
+  border-color: var(--acc);
 }
 .sub {
   font-size: 18px;
@@ -985,11 +1008,10 @@ select:focus {
   font-family: Unbounded, sans-serif;
 }
 .bt.win {
-  color: #fff;
+  color: var(--ink);
 }
 .bt.win b {
   color: var(--neon);
-  text-shadow: 0 0 10px #2fa8ff99;
 }
 @media (max-width: 900px) {
   .tcards {
@@ -1074,7 +1096,6 @@ select:focus {
 .sres mark {
   background: none;
   color: var(--cyan);
-  text-shadow: 0 0 8px #5ce1ff88;
 }
 .sres .empty {
   padding: 18px 12px;
@@ -1086,12 +1107,12 @@ dialog {
   padding: 0;
   border: 1px solid var(--neon);
   border-radius: 20px;
-  background: #070f24;
+  background: var(--field);
   color: var(--ink);
-  box-shadow: 0 0 60px #2fa8ff55;
+  box-shadow: none;
 }
 dialog::backdrop {
-  background: #020610cc;
+  background: #15121fcc;
   backdrop-filter: blur(4px);
 }
 .pf {
@@ -1230,7 +1251,7 @@ footer .wrap {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, #ffffffaa, #5ce1ff44 40%, transparent 70%);
+  background: radial-gradient(circle, #ffffffaa, #ff790044 40%, transparent 70%);
   transform: scale(0);
   animation: rip 0.6s ease-out forwards;
 }
@@ -1280,8 +1301,8 @@ footer .wrap {
     transform: translateX(4px);
   }
   .group:hover {
-    border-color: #2fa8ff88;
-    box-shadow: 0 0 26px #2fa8ff33;
+    border-color: var(--neon);
+    box-shadow: none;
   }
   .pl {
     transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -1297,7 +1318,7 @@ footer .wrap {
     pointer-events: none;
     background: radial-gradient(
       240px circle at var(--mx, 50%) var(--my, 50%),
-      #2fa8ff26,
+      #7b2cff14,
       transparent 60%
     );
     opacity: 0;
@@ -1387,7 +1408,7 @@ footer .wrap {
   @keyframes blink {
     50% {
       opacity: 0.3;
-      box-shadow: 0 0 2px var(--cyan);
+      box-shadow: none;
     }
   }
   dialog[open] {
@@ -1430,8 +1451,8 @@ header {
     background-color 0.3s;
 }
 header.sc {
-  background: #050915ee;
-  box-shadow: 0 6px 30px #2fa8ff22;
+  background: var(--black);
+  box-shadow: 0 6px 20px #15121f40;
 }
 .btn.busy {
   pointer-events: none;
@@ -1443,8 +1464,8 @@ header.sc {
   height: 18px;
   margin-left: 10px;
   border-radius: 50%;
-  border: 2px solid #03102455;
-  border-top-color: #031024;
+  border: 2px solid #15121f55;
+  border-top-color: var(--on);
   animation: spin 0.7s linear infinite;
 }
 @keyframes spin {
@@ -1454,13 +1475,13 @@ header.sc {
 }
 
 /* ---------- Jonli hisob (live) ---------- */
-.live {
-  background: linear-gradient(135deg, #0b1d44, #07122a);
-  border: 1px solid #2fa8ff88;
+#live {
+  background: var(--black);
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: clamp(18px, 3vw, 28px);
   margin-bottom: 28px;
-  box-shadow: 0 0 40px #2fa8ff2a;
+  box-shadow: none;
   display: grid;
   gap: 18px;
 }
@@ -1477,8 +1498,8 @@ header.sc {
   gap: 8px;
   font-weight: 700;
   font-size: 13px;
-  color: #fff;
-  background: #ff3d8b;
+  color: var(--ink);
+  background: var(--orange);
   border-radius: 999px;
   padding: 4px 12px;
 }
@@ -1527,8 +1548,7 @@ header.sc {
   font:
     600 clamp(40px, 7vw, 72px) / 1 Unbounded,
     sans-serif;
-  color: #fff;
-  text-shadow: 0 0 24px #2fa8ffaa;
+  color: var(--ink);
   white-space: nowrap;
 }
 .lv-pts span {
@@ -1554,12 +1574,12 @@ header.sc {
   font-size: 13px;
   padding: 3px 10px;
   border-radius: 6px;
-  background: #0f1e42;
+  background: var(--card2);
   color: var(--mute);
 }
 .lv-hist span.now {
   border: 1px solid var(--neon);
-  color: #fff;
+  color: var(--ink);
 }
 .lv-feed {
   list-style: none;
@@ -1660,7 +1680,7 @@ header.sc {
   min-height: 44px;
   border-radius: 10px;
   border: 1px solid transparent;
-  background: #0a142c;
+  background: none;
   color: var(--mute);
   font:
     600 15px Inter,
@@ -1677,15 +1697,15 @@ header.sc {
   cursor: default;
 }
 .cal-grid button.ev {
-  color: #fff;
-  background: #0e2150;
+  color: var(--ink);
+  background: var(--card2);
 }
 .cal-grid button.today {
-  border-color: #5ce1ff88;
+  border-color: var(--cyan);
 }
 .cal-grid button[aria-pressed="true"] {
   border-color: var(--neon);
-  box-shadow: 0 0 16px #2fa8ff66;
+  box-shadow: none;
 }
 .cal-grid i {
   display: flex;
@@ -1696,7 +1716,7 @@ header.sc {
   height: 6px;
   border-radius: 50%;
   background: var(--neon);
-  box-shadow: 0 0 6px var(--neon);
+  box-shadow: none;
 }
 .cal-grid i s.done {
   background: var(--mute);
@@ -1732,8 +1752,8 @@ header.sc {
   cursor: pointer;
 }
 .tm:hover {
-  border-color: #2fa8ff88;
-  box-shadow: 0 0 22px #2fa8ff33;
+  border-color: var(--neon);
+  box-shadow: none;
 }
 .tm svg {
   width: 64px;
@@ -1796,7 +1816,7 @@ header.sc {
 }
 .form .W {
   background: var(--neon);
-  color: #031024;
+  color: var(--on);
 }
 .form .L {
   background: var(--line);
@@ -1849,7 +1869,7 @@ header.sc {
 .pf-top .ph {
   width: 140px;
   height: 163px;
-  box-shadow: 0 0 30px #2fa8ff44;
+  box-shadow: none;
 }
 .big-no {
   font:
@@ -1857,7 +1877,6 @@ header.sc {
     sans-serif;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--neon);
-  text-shadow: 0 0 24px #2fa8ff55;
 }
 .pf-tags {
   display: flex;
@@ -1870,7 +1889,7 @@ header.sc {
   font-size: 13px;
   background: none;
   color: var(--cyan);
-  border-color: #5ce1ff66;
+  border-color: var(--cyan);
   cursor: pointer;
   min-height: 32px;
 }
@@ -1979,7 +1998,6 @@ header.sc {
     600 30px/1.1 Unbounded,
     sans-serif;
   color: var(--neon);
-  text-shadow: 0 0 14px #2fa8ff88;
   margin-top: 4px;
 }
 .ld-v small {
@@ -1988,7 +2006,6 @@ header.sc {
     500 12px Inter,
     sans-serif;
   color: var(--mute);
-  text-shadow: none;
 }
 .ld ol {
   margin: 0;
@@ -2080,7 +2097,7 @@ header.sc {
 
 /* ---------- Turnir tashkilotchisi ---------- */
 .org {
-  background: radial-gradient(60% 60% at 80% 30%, #0b3a8a44, transparent 70%);
+  background: var(--card2);
 }
 .o-steps {
   list-style: none;
@@ -2110,20 +2127,20 @@ header.sc {
 }
 .o-steps li.ok {
   color: var(--cyan);
-  border-color: #5ce1ff55;
+  border-color: var(--cyan);
 }
 .o-steps li.ok::before {
   background: var(--cyan);
 }
 .o-steps li.now {
-  color: #fff;
+  color: var(--ink);
   border-color: var(--neon);
-  box-shadow: 0 0 16px #2fa8ff55;
+  box-shadow: none;
 }
 .o-steps li.now::before {
   border-color: var(--neon);
   background: var(--neon);
-  box-shadow: 0 0 8px var(--neon);
+  box-shadow: none;
 }
 .o-grid {
   display: grid;
@@ -2172,7 +2189,7 @@ header.sc {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  background: #060c1d;
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 4px 4px 4px 12px;
@@ -2313,21 +2330,20 @@ header.sc {
   align-items: center;
   padding: 20px 24px;
   border-radius: 18px;
-  border: 1px solid #ffd34d88;
-  background: linear-gradient(135deg, #2a2208, #0a1328 70%);
-  box-shadow: 0 0 40px #ffd34d22;
+  border: 0;
+  background: var(--black);
+  
 }
 .champ svg {
   width: 72px;
   height: 72px;
-  filter: drop-shadow(0 0 12px #ffd34d88);
 }
 .champ b {
   display: block;
   font:
     600 clamp(22px, 3vw, 30px) / 1.15 Unbounded,
     sans-serif;
-  color: #ffe07a;
+  color: var(--orange);
   margin: 2px 0 4px;
 }
 @media (max-width: 900px) {
@@ -2389,11 +2405,10 @@ header.sc {
   text-align: right;
 }
 .o-t.win {
-  color: #fff;
+  color: var(--ink);
 }
 .o-t.win b {
   color: var(--neon);
-  text-shadow: 0 0 10px #2fa8ff99;
 }
 .o-t.lose {
   color: var(--mute);
@@ -2459,4 +2474,70 @@ nav a {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* ---------- Bloklar bo'yicha ranglar ---------- */
+.btn.y,
+.btn.b {
+  background: var(--orange);
+  color: var(--black);
+}
+.btn.y:hover,
+.btn.b:hover {
+  background: #ff9433;
+}
+.stats {
+  border: 0;
+}
+.stats b,
+.stats span {
+  color: var(--black);
+}
+/* Raqam yonidagi urg'u: birinchi o'rin to'q sariqda */
+.bar:first-child i s,
+.lr:first-child i s {
+  background: var(--orange);
+}
+.mix s:nth-child(2),
+.mix-l span:nth-child(2) i {
+  background: var(--orange);
+}
+.mix s:nth-child(3),
+.mix-l span:nth-child(3) i {
+  background: var(--black);
+}
+.lv-badge {
+  color: var(--black);
+}
+.lv-badge::before {
+  background: var(--black);
+}
+.lv-badge.end {
+  color: var(--ink);
+}
+.cal-grid i s {
+  background: var(--orange);
+}
+.org .o-set,
+.org .o-empty {
+  background: #ffffff;
+}
+/* Yozilish formasi binafsha fonda oq karta bo'lib turadi */
+.join form {
+  color-scheme: light;
+  --ink: var(--black);
+  --mute: #5f5670;
+  --neon: var(--purple);
+  --card: #ffffff;
+  --line: #b9a9d3;
+  color: var(--ink);
+  border: 0;
+}
+footer {
+  background: var(--black);
+  border: 0;
+}
+/* Oynani yopish tugmasi o'ng yuqori burchakda turadi */
+dialog > .x {
+  position: absolute;
 }
